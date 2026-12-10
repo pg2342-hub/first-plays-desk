@@ -57,24 +57,42 @@ def slug_words(path):
     return [w for w in re.split(r"[-_]", last[0].lower()) if len(w) >= 4 and w not in STOP and not w.isdigit()]
 
 
+def _common(w):
+    from wordfreq import zipf_frequency
+    return zipf_frequency(w, "en") >= 3.0
+
+
 def private_names(rec):
-    """Words that would identify the site, its customers or its competitors. Plays must not contain them."""
-    names = set()
-    dom = rec["domain"].split(".")[0].lower()
-    names.add(dom)
+    """Words that would identify the site, its customers or its competitors. Plays must not contain them.
+
+    Returns [{"w": word, "cs": case_sensitive}]. The site's own name is always blocked; when it is also an
+    everyday word ("close", "front"), only its capitalized form counts. Words taken from customer-story and
+    comparison addresses count only when they are not everyday English, so "sales" in /compare/best-sales-tools
+    blocks nothing while a competitor's or customer's name does.
+    """
+    stem = rec["domain"].split(".")[0].lower()
+    own = {stem}
     home = (pages(rec, "home") or [{}])[0]
-    brand = re.split(r"[|\-–—:]", home.get("title", ""))[0].strip().lower()
-    if 3 <= len(brand) <= 30:
-        names.add(brand)
+    for part in re.split(r"\s[|\-–—:]\s|\|", home.get("title", "")):
+        part = part.strip().lower()
+        if 3 <= len(part) <= 30 and (stem in part.replace(" ", "") or part.replace(" ", "") in stem):
+            own.add(part)
+    others, customers = set(), set()
     for l in rec.get("home_links", []) + rec.get("customer_links", []):
         path = urlparse(l["href"]).path
         if STORY_PATH.search(path) and not SKIP_STORY.search(path):
-            names.update(slug_words(path)[:2])
+            customers.update(slug_words(path)[:1])
+            others.update(slug_words(path)[:2])
         if re.search(r"(/vs[-/]|-vs-|alternative|/compare/)", path, re.I):
-            names.update(w for w in slug_words(path) if w != dom)
+            others.update(slug_words(path))
     for p in pages(rec, "story"):
-        names.update(slug_words(p.get("url", ""))[:2])
-    return sorted(n for n in names if len(n) >= 4)
+        customers.update(slug_words(p.get("url", ""))[:1])
+        others.update(slug_words(p.get("url", ""))[:2])
+    out = [{"w": w, "cs": " " not in w and _common(w)} for w in sorted(own) if len(w) >= 3]
+    out += [{"w": w, "cs": False} for w in sorted(others - own) if len(w) >= 4 and not _common(w)]
+    # a customer named with an everyday word ("Umbrella") is blocked in its capitalized form
+    out += [{"w": w, "cs": True} for w in sorted(customers - own) if len(w) >= 4 and _common(w)]
+    return out
 
 
 def build(rec):

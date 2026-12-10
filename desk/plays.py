@@ -27,7 +27,7 @@ A new customer signed. Before the kickoff call you have read only their public w
 Write the first three plays you would launch with them in week one, so their reps get a result fast:
 - Each play is one asset type, the buyer it is for (a role or team the customer sells to, taken from their own pages when they name one), the deal stage, and one or two plain sentences on why this play fits this customer, grounded in the facts.
 - draws_on lists the fact ids whose material the asset would use. Only cite facts with status have or thin.
-- If the play needs something the website doesn't show (call recordings, CRM fields, a list of target accounts, approved numbers), say what to collect at kickoff in gap. Otherwise gap is "none".
+- If the play needs something the website doesn't show (call recordings, CRM fields, a list of target accounts, approved numbers), say in gap what to collect from the customer at kickoff. Write it as a request to the customer, not a remark about this read. Otherwise gap is "none".
 - first_week_signal is one adoption sign you would watch to know the play landed, like how many reps sent it or whether buyers opened it.
 - Three different asset types. Order them by how fast they get a rep a result.
 Then two kickoff questions the website can't answer and that would change the plays, and a one-sentence summary of how ready their content is.
@@ -74,7 +74,14 @@ def _text(play):
 
 
 def leaks(text, names):
-    return [n for n in names if re.search(r"(?<![a-z0-9])" + re.escape(n) + r"(?![a-z0-9])", text, re.I)]
+    """Names found in text. A case-sensitive name (an everyday word) only counts capitalized."""
+    out = []
+    for n in names:
+        w, cs = (n["w"], n["cs"]) if isinstance(n, dict) else (n, False)
+        pat = (w[:1].upper() + w[1:]) if cs else w
+        if re.search(r"(?<![A-Za-z0-9])" + re.escape(pat) + r"(?![A-Za-z0-9])", text, 0 if cs else re.I):
+            out.append(w)
+    return out
 
 
 def check(site, out):

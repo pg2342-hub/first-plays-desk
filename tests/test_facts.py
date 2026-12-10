@@ -44,8 +44,19 @@ def test_build_reads_facts():
 
 
 def test_private_names_cover_site_customers_and_competitors():
-    n = set(private_names(rec()))
+    n = {x["w"] for x in private_names(rec())}
     assert {"acmeflow", "globex", "initech", "umbrella", "rivalsoft", "otherco"} <= n
+
+
+def test_everyday_words_not_blocked():
+    r = rec(domain="close.com")
+    r["home_links"].append({"href": "https://close.com/compare/best-sales-engagement-tools", "text": "Best tools"})
+    n = {x["w"]: x["cs"] for x in private_names(r)}
+    assert n.get("close") is True and "sales" not in n and "engagement" not in n
+    from desk.plays import leaks
+    names = private_names(r)
+    assert leaks("Built on Close data", names) == ["close"]
+    assert leaks("Helps reps close deals with sales pages", names) == []
 
 
 def test_blocked_site_not_scored():
@@ -56,4 +67,4 @@ def test_blocked_site_not_scored():
 def test_no_company_names_in_public_notes():
     b = build(rec())
     pub = " ".join(f["note"] for f in b["facts"]).lower()
-    assert not any(n in pub for n in b["names"])
+    assert not any(n["w"] in pub for n in b["names"])
