@@ -32,6 +32,8 @@ Write the first three plays you would launch with them in week one, so their rep
 - Three different asset types. Order them by how fast they get a rep a result.
 Then two kickoff questions the website can't answer and that would change the plays, and a one-sentence summary of how ready their content is.
 
+The read opened only a few pages per site, so never mention what was or wasn't read; write about the customer's material, not about this read.
+
 Never name the company, its products, its customers or its competitors. Say "the customer", "a named competitor", "a healthcare customer story". Do not invent facts, numbers or tools that are not in the input."""
 
 
