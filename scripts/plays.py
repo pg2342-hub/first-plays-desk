@@ -73,7 +73,7 @@ def jaccard(a, b):
     return len(a & b) / len(a | b) if a | b else 1.0
 
 
-def main(runs, only):
+def main(runs, only, recheck=False):
     inputs = json.loads((ROOT / "runs/private/inputs.json").read_text())
     facts = json.loads((ROOT / "runs/facts.json").read_text())
     live = {s["site_id"] for s in facts["sites"] if s.get("platform_already_live")}
@@ -81,8 +81,14 @@ def main(runs, only):
     if not sites:
         sys.exit("no site inputs: run scripts/crawl.py and scripts/extract.py first")
     jobs = [(f"{sid}-r{r}", site_text(s)) for sid, s in sorted(sites.items()) for r in range(1, runs + 1)]
-    raw, usage, cost = run_batch(jobs)
-    RAW.write_text(json.dumps({"prompt": prompt_hash(), "raw": raw}, indent=1, ensure_ascii=False))
+    if recheck:  # re-apply the code checks to the last replies, no model calls
+        prev = json.loads(OUT.read_text())
+        raw, usage, cost = json.loads(RAW.read_text())["raw"], prev["usage"], prev["cost_usd"]
+        runs = prev["runs"]
+        jobs = [(f"{sid}-r{r}", "") for sid in sorted(sites) for r in range(1, runs + 1)]
+    else:
+        raw, usage, cost = run_batch(jobs)
+        RAW.write_text(json.dumps({"prompt": prompt_hash(), "raw": raw}, indent=1, ensure_ascii=False))
     per_site, kept_n, drop_n, total, reasons, qleak_n = {}, 0, 0, 0, {}, 0
     for sid, s in sorted(sites.items()):
         rows = []
@@ -127,5 +133,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--recheck", action="store_true", help="re-run the code checks on the last replies")
     a = ap.parse_args()
-    main(a.runs, set(a.only or []))
+    main(a.runs, set(a.only or []), a.recheck)

@@ -89,9 +89,14 @@ def private_names(rec):
         customers.update(slug_words(p.get("url", ""))[:1])
         others.update(slug_words(p.get("url", ""))[:2])
     out = [{"w": w, "cs": " " not in w and _common(w)} for w in sorted(own) if len(w) >= 3]
-    out += [{"w": w, "cs": False} for w in sorted(others - own) if len(w) >= 4 and not _common(w)]
-    # a customer named with an everyday word ("Umbrella") is blocked in its capitalized form
-    out += [{"w": w, "cs": True} for w in sorted(customers - own) if len(w) >= 4 and _common(w)]
+    # A word from an address counts as a name only if the site itself writes it as one: title case in the
+    # middle of a sentence ("teams at Globex use"), not just at the start of one or in lower case.
+    corpus = blob(rec.get("pages", [])) + "\n" + "\n".join(l.get("text", "") for l in rec.get("home_links", []) + rec.get("customer_links", []))
+    def named(w):
+        t = w[:1].upper() + w[1:]
+        return re.search(r"[a-z0-9,;)] +" + re.escape(t) + r"(?![A-Za-z0-9])", corpus) is not None
+    out += [{"w": w, "cs": False} for w in sorted(others - own) if len(w) >= 4 and not _common(w) and named(w)]
+    out += [{"w": w, "cs": True} for w in sorted((customers & others) - own) if len(w) >= 4 and _common(w) and named(w)]
     return out
 
 

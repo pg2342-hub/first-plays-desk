@@ -17,7 +17,7 @@ def rec(**over):
                         {"href": "https://acmeflow.com/demo", "text": "Book a demo"}],
          "pages": [page("home", "https://acmeflow.com/", ["Workflows for finance teams"], ["Built for enterprise"]),
                    page("pricing", "https://acmeflow.com/pricing", ["Pricing"], ["Pro"], "Pro $49 per user per month. Free plan."),
-                   page("customers", "https://acmeflow.com/customers", ["Customers"], [], "Healthcare and fintech teams."),
+                   page("customers", "https://acmeflow.com/customers", ["Customers"], [], "Healthcare and fintech teams. Used by Globex, Initech, Umbrella and more; often compared with Rivalsoft and Otherco."),
                    page("story", "https://acmeflow.com/customers/globex-corp", ["Globex closes books 5 days faster"], [],
                         "Globex cut close time by 43% in two quarters. The team saved 120 hours a month."),
                    page("compare", "https://acmeflow.com/vs/rivalsoft", ["Acmeflow vs Rivalsoft"], ["Why switch"]),
@@ -57,6 +57,13 @@ def test_everyday_words_not_blocked():
     names = private_names(r)
     assert leaks("Built on Close data", names) == ["close"]
     assert leaks("Helps reps close deals with sales pages", names) == []
+
+
+def test_generic_slug_words_not_blocked():
+    r = rec()
+    r["home_links"].append({"href": "https://acmeflow.com/customers/anonymized-fintech-story", "text": "Read story"})
+    n = {x["w"] for x in private_names(r)}
+    assert "anonymized" not in n and "fintech" not in n
 
 
 def test_blocked_site_not_scored():

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: "crawl, plays, page, or all"
+        description: "crawl, plays, recheck, page, or all"
         default: all
       runs:
         description: "model runs per site (1 while fixing, 3 for the final pass)"
@@ -48,6 +48,9 @@ jobs:
           python scripts/plays.py --runs ${{ inputs.runs }} $only
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: recheck
+        if: inputs.steps == 'recheck'
+        run: python scripts/plays.py --recheck
       - name: save raw reads
         if: always() && hashFiles('runs/crawl/*.json') != ''
         uses: actions/cache/save@v4
