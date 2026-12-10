@@ -11,11 +11,9 @@
  },
  "cost_usd": 1.0289,
  "plays_written": 162,
- "plays_kept": 156,
- "plays_dropped": 6,
- "drop_reasons": {
-  "names a company": 6
- },
+ "plays_kept": 162,
+ "plays_dropped": 0,
+ "drop_reasons": {},
  "question_leaks_removed": 0,
  "stability": null,
  "sites": {
@@ -1062,27 +1060,47 @@
   "S23": [
    {
     "run": 1,
-    "plays": [],
-    "dropped": [
+    "plays": [
      {
       "asset": "competitive comparison",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Sales leaders evaluating a switch from a named competitor CRM",
+      "stage": "evaluation",
+      "why": "The customer already publishes several head-to-head comparison pages with 'choose us if' sections, and its customer stories are framed around switching CRMs. Reps can send a tailored side-by-side almost as-is to buyers weighing alternatives.",
+      "draws_on": [
+       "compare",
+       "proof",
+       "integrations"
+      ],
+      "gap": "Please tell us which competitors come up most in your open deals, and share any win/loss notes or call recordings where buyers raise them, so each comparison leads with the objections your reps actually hear.",
+      "first_week_signal": "Number of reps who attach a comparison to an active deal where a named competitor is in play, and whether buyers open it more than once."
      },
      {
       "asset": "case-study one-pager",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Sales teams in education and technology and software companies",
+      "stage": "first meeting",
+      "why": "Customer stories with numbered results are the strongest material on the site, including an education story with faster conversion and lower acquisition cost after a 30-day migration. A one-pager matched to the prospect's industry gives reps credible proof to send right after a first call.",
+      "draws_on": [
+       "proof",
+       "segments"
+      ],
+      "gap": "Please confirm which customer stories and result numbers are approved for reps to send externally, and tell us which industry and company size each story represents, so we can match a story to every prospect.",
+      "first_week_signal": "How many one-pagers reps send after first meetings, and the share that buyers open or forward to colleagues."
      },
      {
       "asset": "pricing proposal",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Sales leaders at startups switching CRMs",
+      "stage": "closing",
+      "why": "The pricing page shows per-seat prices, a free plan or trial, and an explicit offer to make switching CRMs easy. A proposal that combines seat pricing, migration help and the integrations the buyer already uses gives reps a clean close document.",
+      "draws_on": [
+       "pricing",
+       "integrations",
+       "proof"
+      ],
+      "gap": "Please share your discount and approval rules, any migration or onboarding terms you offer switchers, and the CRM fields that hold seat count, plan and current tools for each deal.",
+      "first_week_signal": "Number of proposals sent in late-stage deals and whether buyers open them and share them with a second stakeholder, such as finance."
      }
     ],
+    "dropped": [],
     "questions": [
      "Is your motion mainly self-serve trial or sales-led demo? The homepage has no demo link, so we need to know where reps step in and what call to action every asset should end with.",
      "Which segment do your reps sell to most today: startups or enterprise, and which industries? That decides which stories, comparisons and pricing tiers we lead with, and whether a business case for finance teams should replace the pricing proposal."
@@ -1458,27 +1476,49 @@
   "S33": [
    {
     "run": 1,
-    "plays": [],
-    "dropped": [
+    "plays": [
      {
       "asset": "case-study one-pager",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Product management leaders",
+      "stage": "first meeting",
+      "why": "The customer already has two customer stories with concrete numbers: release planning cut from 2-3 weeks to a couple of days, and user stories written 30-40% faster. A rep can send these to a product leader right away without waiting on new content.",
+      "draws_on": [
+       "proof",
+       "segments",
+       "cta"
+      ],
+      "gap": "Please confirm both customer stories and their numbers are approved for reps to share. Also point us to the stories among the other 18 that match the industries you sell into (healthcare, financial services, education, retail and ecommerce).",
+      "first_week_signal": "How many reps attach the one-pager to a first-meeting follow-up in week one, and whether buyers open it more than once."
      },
      {
       "asset": "outbound sequence",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Product teams at enterprise companies and startups",
+      "stage": "cold outreach",
+      "why": "The site states a clear message for product teams: ship the right thing, not just ship fast. It also names enterprise and startup buyers and lists a broad set of integrations. Together with the two proof numbers, that is enough for a short persona-specific sequence that ends at the demo link.",
+      "draws_on": [
+       "segments",
+       "proof",
+       "integrations",
+       "cta"
+      ],
+      "gap": "Please share a list of target accounts and the personas reps prospect into first (for example product leaders or executives). Tell us which tools in their stack your reps lead with when they talk about integrations.",
+      "first_week_signal": "Number of reps who launch the sequence to at least ten accounts, and the reply rate on the first two steps."
      },
      {
       "asset": "competitive comparison",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Product managers evaluating AI tools",
+      "stage": "evaluation",
+      "why": "The customer's one comparison page argues for specialized, context-native AI over general-purpose LLMs for product managers. That argument can become a side-by-side reps use when buyers ask why they shouldn't just use a general assistant. The integrations page backs up the point about deep product context.",
+      "draws_on": [
+       "compare",
+       "integrations",
+       "proof"
+      ],
+      "gap": "Please name the competitors and alternatives that come up most often in your deals. Share call recordings or win/loss notes where buyers raised those objections, and the claims your team is approved to make against a named competitor.",
+      "first_week_signal": "Whether reps use the comparison in at least one live evaluation in week one, and how long buyers spend on it."
      }
     ],
+    "dropped": [],
     "questions": [
      "Who usually signs and funds the deal: the head of product, or an executive or finance stakeholder? If it is an executive, a business case built on time-saved numbers may need to move ahead of the comparison.",
      "Which alternatives do you lose deals to most often: general-purpose AI assistants, a named competitor, or spreadsheets and docs? Your answer decides whether the comparison play targets the general-LLM argument or a named competitor."
