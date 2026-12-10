@@ -26,7 +26,9 @@ jobs:
       - name: restore raw reads
         uses: actions/cache/restore@v4
         with:
-          path: runs/crawl
+          path: |
+            runs/crawl
+            runs/private
           key: crawl-${{ github.run_id }}
           restore-keys: crawl-
       - name: read every site
@@ -35,12 +37,6 @@ jobs:
           playwright install --with-deps chromium
           rm -rf runs/crawl
           python scripts/crawl.py
-      - name: save raw reads
-        if: inputs.steps == 'all' || inputs.steps == 'crawl'
-        uses: actions/cache/save@v4
-        with:
-          path: runs/crawl
-          key: crawl-${{ github.run_id }}
       - name: facts
         run: python scripts/extract.py
         env:
@@ -52,6 +48,14 @@ jobs:
           python scripts/plays.py --runs ${{ inputs.runs }} $only
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: save raw reads
+        if: always() && hashFiles('runs/crawl/*.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            runs/crawl
+            runs/private
+          key: crawl-${{ github.run_id }}
       - name: builder diagnostics (encrypted)
         if: always() && hashFiles('runs/private/inputs.json') != ''
         run: |
