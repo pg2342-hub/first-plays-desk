@@ -1,0 +1,68 @@
+name: record
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "crawl, plays, page, or all"
+        default: all
+      runs:
+        description: "model runs per site (1 while fixing, 3 for the final pass)"
+        default: "1"
+      only:
+        description: "site ids for plays, space separated (blank = all)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      # raw page reads and model inputs name real sites, so they live in the Actions cache, never in git
+      - name: restore raw reads
+        uses: actions/cache/restore@v4
+        with:
+          path: runs/crawl
+          key: crawl-${{ github.run_id }}
+          restore-keys: crawl-
+      - name: read every site
+        if: inputs.steps == 'all' || inputs.steps == 'crawl'
+        run: |
+          playwright install --with-deps chromium
+          rm -rf runs/crawl
+          python scripts/crawl.py
+      - name: save raw reads
+        if: inputs.steps == 'all' || inputs.steps == 'crawl'
+        uses: actions/cache/save@v4
+        with:
+          path: runs/crawl
+          key: crawl-${{ github.run_id }}
+      - name: facts
+        run: python scripts/extract.py
+        env:
+          ID_SALT: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: plays
+        if: inputs.steps == 'all' || inputs.steps == 'plays'
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then only="--only ${{ inputs.only }}"; fi
+          python scripts/plays.py --runs ${{ inputs.runs }} $only
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: demo page
+        if: hashFiles('docs/template.html') != ''
+        run: python scripts/build_demo.py
+      - run: pytest -q
+      - name: commit and publish
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs/facts.json
+          if [ -f runs/plays.json ]; then git add runs/plays.json; fi
+          if [ -f docs/index.html ]; then git add docs; fi
+          git commit -m "Record site reads, facts, plays and demo page" || echo "no change"
+          git push
