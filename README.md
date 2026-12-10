@@ -24,7 +24,7 @@ The `record` workflow runs it in GitHub Actions and commits the results. Raw pag
 
 ## Notes
 
-- The 60 sites in `data/sites.json` are public B2B SaaS websites picked by software category, not by how good their content looked. Site numbers come from a secret-keyed shuffle, so published results can't be matched back to the list, and no published text names a company.
-- A site that already runs an AI GTM platform's own script is set aside as an existing account.
+- The 60 sites in `data/sites.json` are public B2B SaaS websites picked by software category before any content was read. Site numbers come from a secret-keyed shuffle, and no published text names a company.
+- A site that already runs an AI GTM platform's own script is set aside as an existing account, and its row publishes nothing else.
 - A site that stops the automated browser at a bot check, times out, or errors is reported and not scored.
-- Adoption signals on the page are what a strategist would watch, not measured results.
+- Adoption signals on the page are what a strategist would watch. None of them were measured.

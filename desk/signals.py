@@ -22,7 +22,7 @@ STORY_PATH = re.compile(r"/(customers|customer-stories|case-studies|case-study|s
 SKIP_STORY = re.compile(r"/(page|category|tag|industry|filter|all|search)(/|$)", re.I)
 
 TEAMS = {
-    "sales": r"\bsales( teams?| reps?| leaders?)?\b|\baccount executives?\b|\bSDRs?\b|\bBDRs?\b",
+    "sales": r"\bsales (teams?|reps?|leaders?|org(anization)?s?)\b|\baccount executives?\b|\bSDRs?\b|\bBDRs?\b",
     "marketing": r"\bmarketing( teams?| leaders?)?\b|\bmarketers?\b|\bdemand gen",
     "revenue operations": r"\brev ?ops\b|\brevenue operations\b|\bsales ops\b",
     "customer success": r"\bcustomer success\b|\bCSMs?\b|\baccount managers?\b",

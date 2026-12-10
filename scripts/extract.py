@@ -40,12 +40,16 @@ def main():
         b = build(r)
         b["site_id"], b["category"] = sid, cat
         priv[sid] = {"category": cat, **{x: b.get(x) for x in ("facts", "excerpts", "home", "names", "score", "tier")}}
-        pub.append({x: b[x] for x in ("site_id", "category", "reachable", "facts", "score", "tier", "reason", "platform_already_live") if x in b})
+        if b.get("platform_already_live"):  # an existing account: publish only that it was set aside
+            pub.append({"site_id": sid, "reachable": True, "platform_already_live": True})
+            continue
+        pub.append({x: b[x] for x in ("site_id", "category", "reachable", "facts", "score", "tier", "reason") if x in b})
     pub.sort(key=lambda a: a["site_id"])
-    ok = [a for a in pub if a["reachable"]]
+    live = [a for a in pub if a.get("platform_already_live")]
+    ok = [a for a in pub if a["reachable"] and not a.get("platform_already_live")]
     tally = {fid: dict(Counter(next(f["status"] for f in a["facts"] if f["id"] == fid) for a in ok)) for fid in TITLES}
-    summary = {"read_on": max(dates, default=""), "sites": len(pub), "reachable": len(ok), "already_live": sum(1 for a in ok if a.get("platform_already_live")),
-               "tiers": dict(Counter(a["tier"] for a in ok if not a.get("platform_already_live"))),
+    summary = {"read_on": max(dates, default=""), "sites": len(pub), "reachable": len(ok), "already_live": len(live),
+               "tiers": dict(Counter(a["tier"] for a in ok)),
                "median_score": sorted(a["score"] for a in ok)[len(ok) // 2] if ok else None,
                "facts": tally, "titles": TITLES, "feeds": FEEDS, "weights": WEIGHTS}
     (ROOT / "runs").mkdir(exist_ok=True)

@@ -82,9 +82,9 @@ def leaks(text, names):
         w, cs = (n["w"], n["cs"]) if isinstance(n, dict) else (n, False)
         if cs:  # an everyday word counts only capitalized mid-sentence ("teams at Toast"), not "Sales leaders ..."
             hit = re.search(r"[a-z0-9,;)] +" + re.escape(w[:1].upper() + w[1:]) + r"(?![A-Za-z0-9])", text)
-        else:  # a name is written capitalized: "Globex" or "GLOBEX", not "composable" or "fintech"
-            forms = {w[:1].upper() + w[1:], w.upper()} if " " not in w else {w.title(), w.upper()}
-            hit = any(re.search(r"(?<![A-Za-z0-9])" + re.escape(f) + r"(?![A-Za-z0-9])", text) for f in forms)
+        else:  # a name carries a capital in any case pattern ("Globex", "GLOBEX", "LaunchDarkly"), unlike "composable"
+            hit = any(any(c.isupper() for c in m.group(0))
+                      for m in re.finditer(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", text, re.I))
         if hit:
             out.append(w)
     return out

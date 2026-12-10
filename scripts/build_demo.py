@@ -57,11 +57,11 @@ def main():
     plays_all = [p for s in sites for p in s["plays"]]
     asks = sum(1 for p in plays_all if (p.get("gap") or "").strip().lower() not in ("", "none"))
     proof_first = firsts.get("case-study one-pager", 0)
-    headline = f"Customer stories with numbers carried the first play on {proof_first} of {n} new accounts"
+    headline = f"Customer stories with numbers carried the first play on {proof_first} of {n} sites"
     takeaway = (f"<b>{st('proof', 'have')}</b> of {n} sites publish customer stories with numbered results, so a proof one-pager "
-                f"can go out in week one. Comparison pages are the gap: only <b>{st('compare', 'have')}</b> have enough for a "
-                f"competitive one-pager without input from kickoff. And <b>{asks} of {len(plays_all)}</b> plays still need "
-                "something only the customer can give, most often approved numbers, target accounts or the rival reps meet most.")
+                f"can go out in week one. Comparison pages are the usual gap, and only <b>{st('compare', 'have')}</b> have enough for a "
+                f"competitive one-pager without input from kickoff. <b>{asks} of {len(plays_all)}</b> plays name a kickoff ask, "
+                "most often approved numbers, call recordings or CRM fields, and target accounts.")
     date = f["summary"].get("read_on", "")
     stab = P.get("stability") or {}
     plstats = [[str(P.get("plays_written", 0)), f"plays written across {P.get('runs', 1)} run{'s' if P.get('runs', 1) != 1 else ''} per site"],
@@ -85,7 +85,8 @@ def main():
                      if len(live) == 1 else f"{len(live)} sites already run an AI GTM platform's script and were set aside.")
     if bad:
         c = Counter(s.get("reason", "error") for s in bad)
-        aside.append(f"{len(bad)} more could not be read: " + ", ".join(f"{v} {k}" for k, v in c.most_common()) + ".")
+        aside.append(f"{len(bad)} more could not be read ("
+                     + ", ".join(f"{v} stopped the browser at a {k}" if k == "bot check" else f"{v} {k}" for k, v in c.most_common()) + ").")
     data = {
         "cap": f"{len(f['sites'])} public B2B SaaS websites, read {date} as a first-time visitor.",
         "headline": headline, "takeaway": takeaway, "sites": sites, "aside_note": " ".join(aside),
@@ -93,11 +94,11 @@ def main():
         "picknote": f"Across {with_plays} sites with plays kept, run 1. Each site gets three different asset types.",
         "checks": [{"id": k, "title": TITLES[k], "feeds": FEEDS[k], "weight": WEIGHTS.get(k)} for k in TITLES],
         "pltext": pltext, "plstats": plstats, "stabnote": stabnote,
-        "datanote": (f"Real public websites: {len(f['sites'])} B2B SaaS companies in 8 categories, picked by category, read on "
+        "datanote": (f"Real public websites, {len(f['sites'])} B2B SaaS companies in 8 categories, picked by category, read on "
                      f"{date} by headless Chromium from a GitHub Actions runner in the US (homepage plus up to nine linked pages "
-                     "each). Sites are numbered in a secret-keyed shuffle, so results can't be matched to the input list, and no "
+                     "each). Sites are numbered in a secret-keyed shuffle, and no "
                      "page shows a company name. Plays are written by Claude Opus 5.5 from the facts and excerpts. Nothing is "
-                     "synthetic; adoption signals are what to watch, not measured results."),
+                     "synthetic. Adoption signals are what a strategist would watch, and none were measured."),
     }
     data = scrub(data)
     desc = clean(f"{headline}: a pre-kickoff read of {n} real B2B SaaS websites, with three first plays for each.")

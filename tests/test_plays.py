@@ -54,3 +54,10 @@ def test_lowercase_generic_word_is_not_a_name():
     names = [{"w": "composable", "cs": False}, {"w": "globex", "cs": False}]
     assert leaks("frames the category as composable versus traditional", names) == []
     assert leaks("teams at Globex", names) == ["globex"]
+
+
+def test_leaks_catches_camel_case_names():
+    from desk.plays import leaks
+    names = [{"w": "launchdarkly", "cs": False}, {"w": "bamboohr", "cs": False}, {"w": "composable", "cs": False}]
+    assert leaks("Teams at LaunchDarkly and BambooHR", names) == ["launchdarkly", "bamboohr"]
+    assert leaks("a composable stack", names) == []
