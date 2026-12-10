@@ -29,20 +29,22 @@ def main():
     sites = json.loads((ROOT / "data/sites.json").read_text())["sites"]
     k = salt()
     order = sorted(sites, key=lambda s: hashlib.sha256((k + s[0]).encode()).hexdigest())
-    pub, priv = [], {}
+    pub, priv, dates = [], {}, []
     for i, (domain, cat) in enumerate(order, 1):
         p = ROOT / "runs/crawl" / f"{domain}.json"
         if not p.exists():
             continue
         sid = f"S{i:02d}"
-        b = build(json.loads(p.read_text()))
+        r = json.loads(p.read_text())
+        dates.append(r.get("started", "")[:10])
+        b = build(r)
         b["site_id"], b["category"] = sid, cat
         priv[sid] = {"category": cat, **{x: b.get(x) for x in ("facts", "excerpts", "home", "names", "score", "tier")}}
         pub.append({x: b[x] for x in ("site_id", "category", "reachable", "facts", "score", "tier", "reason", "platform_already_live") if x in b})
     pub.sort(key=lambda a: a["site_id"])
     ok = [a for a in pub if a["reachable"]]
     tally = {fid: dict(Counter(next(f["status"] for f in a["facts"] if f["id"] == fid) for a in ok)) for fid in TITLES}
-    summary = {"sites": len(pub), "reachable": len(ok), "already_live": sum(1 for a in ok if a.get("platform_already_live")),
+    summary = {"read_on": max(dates, default=""), "sites": len(pub), "reachable": len(ok), "already_live": sum(1 for a in ok if a.get("platform_already_live")),
                "tiers": dict(Counter(a["tier"] for a in ok if not a.get("platform_already_live"))),
                "median_score": sorted(a["score"] for a in ok)[len(ok) // 2] if ok else None,
                "facts": tally, "titles": TITLES, "feeds": FEEDS, "weights": WEIGHTS}

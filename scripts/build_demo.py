@@ -54,17 +54,15 @@ def main():
     n = len(ok)
     st = lambda fid, v: sum(1 for s in ok for x in s["facts"] if x["id"] == fid and x["status"] == v)
     with_plays = sum(1 for s in sites if s["plays"])
-    full = sum(1 for s in sites if len(s["plays"]) == 3)
-    tiers = Counter(s["tier"] for s in ok)
-    ready = tiers.get("Ready for week one", 0)
-    top_first = firsts.most_common(1)[0] if firsts else ("", 0)
-    headline = f"{full} of {n} new accounts got three checked first plays from their public site alone"
-    takeaway = (f"<b>{ready}</b> sites already publish the material every first play needs. The most common gap is "
-                f"<b>{min(WEIGHTS, key=lambda k: st(k, 'have')).replace('roi', 'ROI material').replace('compare', 'comparison pages')}</b>, "
-                f"present on only {min(st(k, 'have') for k in WEIGHTS)} of {n}. The play picked first most often was a "
-                f"<b>{top_first[0]}</b>, on {top_first[1]} sites.")
-    date = max((json.loads(p.read_text()).get("started", "")[:10] for p in (ROOT / "runs/crawl").glob("*.json")), default="") \
-        if (ROOT / "runs/crawl").exists() else ""
+    plays_all = [p for s in sites for p in s["plays"]]
+    asks = sum(1 for p in plays_all if (p.get("gap") or "").strip().lower() not in ("", "none"))
+    proof_first = firsts.get("case-study one-pager", 0)
+    headline = f"Customer stories with numbers carried the first play on {proof_first} of {n} new accounts"
+    takeaway = (f"<b>{st('proof', 'have')}</b> of {n} sites publish customer stories with numbered results, so a proof one-pager "
+                f"can go out in week one. Comparison pages are the gap: only <b>{st('compare', 'have')}</b> have enough for a "
+                f"competitive one-pager without input from kickoff. And <b>{asks} of {len(plays_all)}</b> plays still need "
+                "something only the customer can give, most often approved numbers, target accounts or the rival reps meet most.")
+    date = f["summary"].get("read_on", "")
     stab = P.get("stability") or {}
     plstats = [[str(P.get("plays_written", 0)), f"plays written across {P.get('runs', 1)} run{'s' if P.get('runs', 1) != 1 else ''} per site"],
                [str(P.get("plays_kept", 0)), "kept by the code check"],
