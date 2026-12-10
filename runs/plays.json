@@ -11,10 +11,10 @@
  },
  "cost_usd": 1.0289,
  "plays_written": 162,
- "plays_kept": 155,
- "plays_dropped": 7,
+ "plays_kept": 156,
+ "plays_dropped": 6,
  "drop_reasons": {
-  "names a company": 7
+  "names a company": 6
  },
  "question_leaks_removed": 0,
  "stability": null,
@@ -392,6 +392,18 @@
     "run": 1,
     "plays": [
      {
+      "asset": "case-study one-pager",
+      "buyer": "Engineering teams at enterprise financial services companies",
+      "stage": "first meeting",
+      "why": "The customer already has 8 numbered result claims, most from financial services stories (faster API validation, 10x shorter deployment gates, 10x and 50% faster time to first call), so a vertical one-pager can be built from existing material on day one. Reps get a proof piece they can attach to any first-meeting follow-up right away.",
+      "draws_on": [
+       "proof",
+       "segments"
+      ],
+      "gap": "Please confirm which customer stories and numbers reps are approved to use externally, and whether any customer names must be anonymized.",
+      "first_week_signal": "Number of reps who attach the one-pager to a first-meeting follow-up in week one."
+     },
+     {
       "asset": "outbound sequence",
       "buyer": "Engineering leaders at enterprise companies already using the free or Team plan",
       "stage": "expansion",
@@ -420,14 +432,7 @@
       "first_week_signal": "Whether a pilot business case is forwarded by the buyer's champion to another stakeholder, seen as new viewers opening it."
      }
     ],
-    "dropped": [
-     {
-      "asset": "case-study one-pager",
-      "dropped_because": [
-       "names a company"
-      ]
-     }
-    ],
+    "dropped": [],
     "questions": [
      "Is the first priority converting existing free and Team-plan users into Enterprise deals, or winning net-new enterprise accounts that do not use the product yet?",
      "Which competitors come up most often in deals, and do your reps have any approved positioning against them, since the website has no comparison pages?"
