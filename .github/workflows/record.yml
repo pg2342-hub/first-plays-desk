@@ -81,7 +81,7 @@ jobs:
         run: |
           git config user.name "Pranav Gudise"
           git config user.email "273664482+pg2342-hub@users.noreply.github.com"
-          git add runs/facts.json
+          if python -c "import json,sys;sys.exit(0 if json.load(open('runs/facts.json'))['summary']['reachable'] else 1)"; then git add runs/facts.json; else echo "no sites read; keeping committed results"; git checkout -- runs docs || true; fi
           if [ -f runs/plays.json ]; then git add runs/plays.json; fi
           if [ -f docs/index.html ]; then git add docs; fi
           git commit -m "Record site reads, facts, plays and demo page" || echo "no change"

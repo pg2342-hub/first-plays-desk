@@ -78,6 +78,8 @@ def main(runs, only):
     facts = json.loads((ROOT / "runs/facts.json").read_text())
     live = {s["site_id"] for s in facts["sites"] if s.get("platform_already_live")}
     sites = {sid: s for sid, s in inputs.items() if s.get("facts") and sid not in live and (not only or sid in only)}
+    if not sites:
+        sys.exit("no site inputs: run scripts/crawl.py and scripts/extract.py first")
     jobs = [(f"{sid}-r{r}", site_text(s)) for sid, s in sorted(sites.items()) for r in range(1, runs + 1)]
     raw, usage, cost = run_batch(jobs)
     RAW.write_text(json.dumps({"prompt": prompt_hash(), "raw": raw}, indent=1, ensure_ascii=False))
