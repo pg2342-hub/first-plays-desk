@@ -11,16 +11,15 @@
  },
  "cost_usd": 2.934,
  "plays_written": 487,
- "plays_kept": 482,
- "plays_dropped": 5,
+ "plays_kept": 486,
+ "plays_dropped": 1,
  "drop_reasons": {
-  "names a company": 4,
   "cites no fact": 1
  },
  "question_leaks_removed": 0,
  "stability": {
-  "mean_pairwise_jaccard": 0.775,
-  "first_play_same_all_runs": 41,
+  "mean_pairwise_jaccard": 0.78,
+  "first_play_same_all_runs": 42,
   "sites": 54
  },
  "sites": {
@@ -1150,6 +1149,18 @@
     "run": 2,
     "plays": [
      {
+      "asset": "case-study one-pager",
+      "buyer": "Engineering leaders at financial services companies",
+      "stage": "first meeting",
+      "why": "The customer's proof is strongest in financial services, with a fintech release-quality story and several numbered results such as 8x faster API validation, 10x and 50% faster time to first call, and 95% of users saving time daily. These one-pagers can be built immediately from existing material and give reps a credible peer story for their next meeting.",
+      "draws_on": [
+       "proof",
+       "segments"
+      ],
+      "gap": "Please confirm which customer stories and result numbers reps are approved to name in external material, and flag any you want held back.",
+      "first_week_signal": "Number of reps who attach a one-pager to a meeting follow-up in the first week."
+     },
+     {
       "asset": "outbound sequence",
       "buyer": "Enterprise engineering and platform teams responsible for API governance",
       "stage": "cold outreach",
@@ -1176,14 +1187,7 @@
       "first_week_signal": "Whether buyers open the business case and forward it to more viewers, such as finance or procurement."
      }
     ],
-    "dropped": [
-     {
-      "asset": "case-study one-pager",
-      "dropped_because": [
-       "names a company"
-      ]
-     }
-    ],
+    "dropped": [],
     "questions": [
      "Is the priority this quarter expanding existing free and team-plan accounts or winning net-new enterprise governance and partner API deals, and who signs off in each?",
      "Which competitors come up most often in deals, and what do reps currently say to win against them?"
@@ -4400,6 +4404,20 @@
       "first_week_signal": "Number of reps who attach the one-pager to a first-meeting follow-up, and how many buyers open it."
      },
      {
+      "asset": "1:1 account page",
+      "buyer": "Product and engineering teams at enterprise accounts",
+      "stage": "cold outreach",
+      "why": "The customer has detailed integrations material covering feedback sources, development planning, customer data, product analytics and AI assistants. Solutions pages on feedback and roadmapping let each page show an account how the product fits the tools it already uses.",
+      "draws_on": [
+       "integrations",
+       "segments",
+       "proof",
+       "cta"
+      ],
+      "gap": "Please share a list of 10-20 target accounts, the tools each one is known to use, and the rep who owns each account.",
+      "first_week_signal": "How many account pages reps send in week one, and how many get a return visit or a demo request from the page."
+     },
+     {
       "asset": "competitive comparison",
       "buyer": "Product managers weighing general-purpose AI tools",
       "stage": "evaluation",
@@ -4413,14 +4431,7 @@
       "first_week_signal": "Whether reps use the comparison in at least three active evaluations, and whether buyers forward it to other stakeholders."
      }
     ],
-    "dropped": [
-     {
-      "asset": "1:1 account page",
-      "dropped_because": [
-       "names a company"
-      ]
-     }
-    ],
+    "dropped": [],
     "questions": [
      "Which competitors or alternatives come up most in your deals: named product management tools, general-purpose AI assistants, or spreadsheets and docs? Does this differ between enterprise and startup buyers?",
      "Who usually signs off on the purchase: product leaders, engineering, or executives? And are there approved pricing ranges for the Business and Enterprise tiers we can use in proposals and business cases?"
@@ -5379,16 +5390,22 @@
       ],
       "gap": "Please share a list of target accounts or the CRM segment reps are prospecting this quarter, plus the persona titles they reach out to.",
       "first_week_signal": "Reply and demo-booking rate on the first batch of sequences compared with the reps' current outbound."
-     }
-    ],
-    "dropped": [
+     },
      {
       "asset": "competitive comparison",
-      "dropped_because": [
-       "names a company"
-      ]
+      "buyer": "Marketing and data leaders evaluating customer data platforms",
+      "stage": "evaluation",
+      "why": "The customer already frames its category as traditional versus composable CDP and offers head-to-head comparison tables on features, architecture and security. That framing can become a deal-specific comparison backed by its 300+ integrations and customer results.",
+      "draws_on": [
+       "compare",
+       "integrations",
+       "proof"
+      ],
+      "gap": "Please share your current battlecards or win-loss notes, and a few call recordings where prospects bring up a named competitor.",
+      "first_week_signal": "Number of active evaluation deals where a rep sent a comparison and the buyer opened it more than once."
      }
     ],
+    "dropped": [],
     "questions": [
      "Which buyer and segment should we prioritize first: enterprise marketing teams, data teams, or startups coming through the free plan? The answer changes who the one-pagers and sequences target.",
      "Which competitors come up most often in your deals, and how do reps handle pricing today, since prices aren't public? The answer decides whether a pricing proposal or an ROI report should replace one of these plays."
@@ -5412,6 +5429,19 @@
       "first_week_signal": "Number of reps who attach an industry-matched one-pager to a first-meeting follow-up, and buyer open rate on those links."
      },
      {
+      "asset": "competitive comparison",
+      "buyer": "Marketing and data teams evaluating a customer data platform",
+      "stage": "evaluation",
+      "why": "The customer already frames its pitch as traditional versus composable CDP and offers head-to-head tables on features, architecture and security. That turns easily into a deal-specific comparison backed by its 300+ tool integrations and its customer results.",
+      "draws_on": [
+       "compare",
+       "integrations",
+       "proof"
+      ],
+      "gap": "Please share the competitors that come up most in active deals, plus a few call recordings or win/loss notes showing the objections buyers raise.",
+      "first_week_signal": "How many open evaluation-stage deals get a tailored comparison sent, and whether buyers forward it to a data or security stakeholder."
+     },
+     {
       "asset": "business case",
       "buyer": "Enterprise marketing leaders justifying paid media and personalization spend",
       "stage": "business case",
@@ -5426,14 +5456,7 @@
       "first_week_signal": "Number of late-stage enterprise deals where a rep sends a business case, and whether the champion views it more than once or shares it internally."
      }
     ],
-    "dropped": [
-     {
-      "asset": "competitive comparison",
-      "dropped_because": [
-       "names a company"
-      ]
-     }
-    ],
+    "dropped": [],
     "questions": [
      "Do your reps mostly sell to marketing teams directly, or does the deal usually run through data and engineering teams who own the warehouse? The answer changes the buyer and the proof we lead with.",
      "Which competitors, or which traditional-CDP incumbents, show up most often in late-stage deals, and can reps quote pricing ranges before a demo?"
