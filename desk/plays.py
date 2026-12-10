@@ -70,7 +70,7 @@ def _j(o):
 
 
 def _text(play):
-    return " ".join(str(play.get(k, "")) for k in ("buyer", "why", "gap", "first_week_signal"))
+    return "\n".join(str(play.get(k, "")) for k in ("buyer", "why", "gap", "first_week_signal"))
 
 
 def leaks(text, names):
@@ -78,8 +78,11 @@ def leaks(text, names):
     out = []
     for n in names:
         w, cs = (n["w"], n["cs"]) if isinstance(n, dict) else (n, False)
-        pat = (w[:1].upper() + w[1:]) if cs else w
-        if re.search(r"(?<![A-Za-z0-9])" + re.escape(pat) + r"(?![A-Za-z0-9])", text, 0 if cs else re.I):
+        if cs:  # an everyday word counts only capitalized mid-sentence ("teams at Toast"), not "Sales leaders ..."
+            hit = re.search(r"[a-z0-9,;)] +" + re.escape(w[:1].upper() + w[1:]) + r"(?![A-Za-z0-9])", text)
+        else:
+            hit = re.search(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", text, re.I)
+        if hit:
             out.append(w)
     return out
 

@@ -56,6 +56,7 @@ def test_everyday_words_not_blocked():
     from desk.plays import leaks
     names = private_names(r)
     assert leaks("Built on Close data", names) == ["close"]
+    assert leaks("Close the loop with reps", names) == []
     assert leaks("Helps reps close deals with sales pages", names) == []
 
 
