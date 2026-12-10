@@ -47,3 +47,10 @@ def test_names_and_repeats_dropped():
 def test_question_leaks_found():
     _, _, q = check(site(), {"plays": [], "questions": ["Can we use the Rivalsoft page?", "Who owns CRM?"], "summary": "ok"})
     assert q == ["Can we use the Rivalsoft page?"]
+
+
+def test_lowercase_generic_word_is_not_a_name():
+    from desk.plays import leaks
+    names = [{"w": "composable", "cs": False}, {"w": "globex", "cs": False}]
+    assert leaks("frames the category as composable versus traditional", names) == []
+    assert leaks("teams at Globex", names) == ["globex"]
